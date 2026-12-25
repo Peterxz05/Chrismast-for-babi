@@ -1,0 +1,16 @@
+html,body{margin:0;height:100%;background:#1f1e1e;overflow:hidden}
+canvas{display:block;margin:auto}
+body{display:flex;align-items:center}
+#tree-button {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 12px 28px;
+    border: 1px solid #ffd76a;
+    border-radius: 999px;
+    color: #ffd76a;
+    text-decoration: none;
+    white-space: nowrap;
+}

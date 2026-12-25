@@ -1,0 +1,283 @@
+:root {
+  --bg-dark: #1f0a0e;
+  --bg-glow: #42121a;
+  --card-cream: #fffaf2;
+  --card-red: #8c1d28;
+  --gold: #d4af37;
+  --gold-light: #f3e0a3;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Prompt', sans-serif;
+  background: radial-gradient(circle at top, #52141e 0%, #24080d 55%, #120306 100%);
+  color: #3a2325;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Snow Canvas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Book Stage & 3D Flip */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.book-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.25;
+  max-height: 76vh;
+  perspective: 1800px;
+}
+
+.card-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(212, 175, 55, 0.25);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+/* Page stacking & flip states */
+.card-page.flipped {
+  transform: rotateY(-120deg) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-page.upcoming {
+  transform: translateX(10px) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-page.active {
+  transform: rotateY(0deg) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Cover Styling */
+.cover-bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 215, 130, 0.12), transparent 50%),
+    linear-gradient(155deg, #9a1f2c 0%, #6d121c 58%, #470a12 100%);
+  border: 2px solid rgba(212, 175, 55, 0.55);
+}
+
+.cover-frame {
+  position: absolute;
+  inset: 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(243, 224, 163, 0.45);
+  pointer-events: none;
+}
+
+/* Inside Paper Texture */
+.paper-bg {
+  background:
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 45%),
+    linear-gradient(180deg, #fffcf7 0%, #f9efe1 100%);
+  border: 2px solid rgba(212, 175, 55, 0.4);
+}
+
+/* Polaroid Frame */
+.polaroid {
+  background: #ffffff;
+  padding: 10px 10px 28px 10px;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(58, 35, 37, 0.15);
+  transition: transform 0.35s ease;
+  position: relative;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02) !important;
+}
+
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 72px;
+  height: 20px;
+  background: rgba(243, 224, 163, 0.72);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  z-index: 4;
+}
+
+/* Subtle animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+.animate-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.twinkle-1 { animation: twinkle 1.6s ease-in-out infinite; transform-origin: center; }
+.twinkle-2 { animation: twinkle 2.1s ease-in-out 0.4s infinite; transform-origin: center; }
+.twinkle-3 { animation: twinkle 1.8s ease-in-out 0.8s infinite; transform-origin: center; }
+
+@keyframes giftShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-5deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(3deg); }
+}
+.gift-shake:hover {
+  animation: giftShake 0.6s ease-in-out infinite;
+}
+
+.gift-lid {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+  transform-origin: left bottom;
+}
+.gift-opened .gift-lid {
+  transform: translate(-18px, -28px) rotate(-32deg);
+  opacity: 0;
+}
+
+@keyframes popReveal {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop-reveal {
+  animation: popReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dot {
+  transition: all 0.3s ease;
+}
+.dot.active {
+  width: 24px;
+  background-color: var(--gold-light);
+}
+
+/* Gold shimmer button */
+.btn-gold {
+  background: linear-gradient(135deg, #f3e0a3 0%, #d4af37 55%, #b88d22 100%);
+  color: #3d1216;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.55);
+}
+.btn-gold:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Postage Stamp Message Frame */
+.stamp-frame {
+  position: relative;
+  padding: 8px;
+  background-image: radial-gradient(circle at center, transparent 4px, #f7ead4 4.5px);
+  background-size: 14px 14px;
+  background-position: -7px -7px;
+  filter: drop-shadow(0 6px 12px rgba(71, 10, 18, 0.12));
+}
+
+.stamp-inner {
+  position: relative;
+  background: #fffdf9;
+  border: 1.5px dashed rgba(140, 29, 40, 0.35);
+  border-radius: 3px;
+  padding: 16px 14px 14px;
+  overflow: hidden;
+}
+
+/* Vintage Postmark Seal */
+.postmark {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(140, 29, 40, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(12deg);
+  pointer-events: none;
+  color: rgba(140, 29, 40, 0.45);
+  font-size: 7px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.postmark::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(140, 29, 40, 0.25);
+}
+
+/* Light burst when the gift opens */
+.gift-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: radial-gradient(circle at center, #ffffff 0%, #fff3c4 30%, rgba(243, 224, 163, 0.85) 55%, rgba(212, 175, 55, 0.35) 100%);
+  animation: giftFlash 0.86s ease-out forwards;
+}
+@keyframes giftFlash {
+  0%   { opacity: 0; transform: scale(0.2); }
+  30%  { opacity: 1; transform: scale(1.3); }
+  45%  { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 0; transform: scale(1.6); }
+}

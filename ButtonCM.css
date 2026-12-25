@@ -1,0 +1,33 @@
+#tree-button {
+    --tree: min(76vh, 90vw);   /* สูตรเดียวกับ treeSize */
+    position: fixed;
+    left: calc(62vw + var(--tree) * 0.5);
+    top: calc(81vh + var(--tree) * 0.05);
+    z-index: 9999;
+    width: calc(var(--tree) * 0.18);
+    text-align: center;
+    text-decoration: none;
+    animation: float 2.2s ease-in-out infinite;
+}
+
+#tree-button svg {
+    display: block;
+    width: 100%;
+    filter: drop-shadow(0 0 14px #ffd76a);
+    transition: transform 0.25s;
+}
+
+#tree-button:hover svg {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+#tree-button span {
+    display: block;
+    font: calc(var(--tree) * 0.045) 'Parisienne', cursive;
+    color: #fff;
+    text-shadow: 0 0 10px #ff6f91;
+}
+
+@keyframes float {
+    50% { translate: 0 -10px; }
+}

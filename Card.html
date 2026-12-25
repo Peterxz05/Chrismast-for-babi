@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas 2026 — ของขวัญเล็กๆ สำหรับคนพิเศษ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt (Thai) & Dancing Script (English Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Slylecard.css">
+</head>
+<body>
+
+  <!-- Soft Falling Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Main Stage -->
+  <main class="stage">
+
+    <!-- 3D Flipbook Container -->
+    <div class="book-wrapper" id="book">
+
+      <!-- ================= PAGE 0: COVER ================= -->
+      <section class="card-page cover-bg active flex flex-col items-center justify-between p-7 text-center text-[#fff8eb]" data-page="0">
+        <div class="cover-frame"></div>
+
+        <!-- Decorative Golden Star & Holly Accent -->
+        <div class="mt-4 animate-float">
+          <svg width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100">
+                <stop offset="0%" stop-color="#fff2bd"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#9e7614"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer glow circle -->
+            <circle cx="50" cy="50" r="42" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+            <!-- Main star -->
+            <path d="M50 12L58.5 37.5L85 38L63.8 54L71.8 80L50 64.5L28.2 80L36.2 54L15 38L41.5 37.5L50 12Z"
+                  fill="url(#goldGrad)" stroke="#fff6d6" stroke-width="1.2"/>
+            <!-- Inner sparkles -->
+            <circle cx="20" cy="20" r="2.5" fill="#fff2bd" class="twinkle-1"/>
+            <circle cx="82" cy="22" r="2" fill="#fff2bd" class="twinkle-2"/>
+            <circle cx="80" cy="80" r="2.5" fill="#fff2bd" class="twinkle-3"/>
+            <circle cx="18" cy="76" r="1.8" fill="#fff2bd" class="twinkle-2"/>
+          </svg>
+        </div>
+
+        <!-- Cover Title -->
+        <div class="my-auto space-y-2 z-10">
+          <p class="text-xs tracking-[0.25em] uppercase text-[#f3e0a3]/90">December 2026</p>
+          <h1 class="font-script text-5xl sm:text-6xl leading-tight text-[#fff6d6] drop-shadow">
+            Merry<br>Christmas
+          </h1>
+          <div class="flex items-center justify-center gap-3 py-1">
+            <span class="h-[1px] w-10 bg-[#f3e0a3]/60"></span>
+            <span class="text-lg font-medium tracking-widest text-[#f3e0a3]">2026</span>
+            <span class="h-[1px] w-10 bg-[#f3e0a3]/60"></span>
+          </div>
+          <p class="text-base sm:text-lg font-light text-[#fff8eb]/90 pt-2">
+            ของขวัญเล็กๆ สำหรับคนพิเศษ ❤️
+          </p>
+        </div>
+
+        <!-- Open Button -->
+        <div class="mb-4 z-10">
+          <button onclick="goToPage(1)" class="btn-gold px-8 py-3 rounded-full font-medium text-base inline-flex items-center gap-2 cursor-pointer">
+            <span>เปิดการ์ด</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 1: MEMORY & PHOTO 1 ================= -->
+      <section class="card-page paper-bg upcoming flex flex-col justify-between p-5 sm:p-6" data-page="1">
+        <div class="flex items-center justify-between text-xs text-[#8c1d28]/70 font-medium">
+          <span class="font-script text-lg text-[#8c1d28]">Our Memories</span>
+          <span>01 / 03</span>
+        </div>
+
+        <!-- Vertical Content: Polaroid on TOP, Postage Stamp Message BELOW -->
+        <div class="flex flex-col items-center gap-4 my-auto w-full">
+          <!-- Polaroid Frame 1 -->
+          <div class="polaroid -rotate-2 w-full">
+            <div class="tape"></div>
+            <div class="relative w-full aspect-[4/3] bg-[#f4e8d8] rounded-md overflow-hidden flex items-center justify-center">
+              <!-- ใส่รูปตรง src -->
+              <img id="preview-1" src="IMG_9372.JPG" class="w-full h-full object-cover" alt="ความทรงจำที่ 1">
+            </div>
+          </div>
+          <!-- Thai Message 1 (Postage Stamp Frame) -->
+          <div class="stamp-frame w-full">
+            <div class="stamp-inner text-center">
+              <div class="postmark">
+                <span>LOVE</span>
+                <span>MAIL</span>
+                <span class="border-t border-[#8c1d28]/30 mt-0.5 pt-0.5">2026</span>
+              </div>
+              <h2 class="text-base font-semibold text-[#8c1d28] mb-1 pr-6">ขอบคุณที่อยู่ข้างกันตลอดปี 2026</h2>
+              <p class="text-xs sm:text-sm text-[#543a3c] leading-relaxed font-light">
+                ดีใจที่Chrismasปีนี้เรายังอยู่ด้วยกัน<br>
+                เป็นอีกหนึ่งปีที่เราได้อยู่ด้วยกัน ทั้งเค้า บี๋ และหมีเทา<br>
+                ขอบคุณที่เข้ามาเป็นส่วนนึงในชีวิตเค้า 
+                <br>มีบี่อยู่ด้วยมันดีมากกกก
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-1"></div>
+      </section>
+
+      <!-- ================= PAGE 2: MEMORY & PHOTO 2 ================= -->
+     <!-- ================= PAGE 1: MEMORY & PHOTO 1 ================= -->
+      <section class="card-page paper-bg upcoming flex flex-col justify-between p-5 sm:p-6" data-page="1">
+        <div class="flex items-center justify-between text-xs text-[#8c1d28]/70 font-medium">
+          <span class="font-script text-lg text-[#8c1d28]">Our Memories</span>
+          <span>01 / 03</span>
+        </div>
+
+        <!-- Vertical Content: Polaroid on TOP, Postage Stamp Message BELOW -->
+        <div class="flex flex-col items-center gap-4 my-auto w-full">
+          <!-- Polaroid Frame 1 -->
+          <div class="polaroid -rotate-2 w-full">
+            <div class="tape"></div>
+            <div class="relative w-full aspect-[4/3] bg-[#f4e8d8] rounded-md overflow-hidden flex items-center justify-center">
+              <!-- ใส่รูปตรง src -->
+              <img id="preview-1" src="IMG_9335.JPG" class="w-full h-full object-cover" alt="ความทรงจำที่ 1">
+            </div>
+          </div>
+
+          <!-- Thai Message 2 (Postage Stamp Frame) -->
+          <div class="stamp-frame w-full">
+            <div class="stamp-inner text-center">
+              <div class="postmark" style="transform: rotate(-10deg);">
+                <span>DEC</span>
+                <span>2026</span>
+                <span class="border-t border-[#8c1d28]/30 mt-0.5 pt-0.5">♥</span>
+              </div>
+              <h2 class="text-base font-semibold text-[#8c1d28] mb-1 pr-6">Every season i choose you</h2>
+              <p class="text-xs sm:text-sm text-[#543a3c] leading-relaxed font-light">
+                This year had good and bad moments, but having you made everything better thank you for being in my life
+                 i hope we make more memories next year  i still want it to be you. ❤️ <br>
+            
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-1"></div>
+      </section>
+
+     <!-- ================= PAGE 3: FINAL GIFT & TREE ================= -->
+      <section class="card-page paper-bg upcoming flex flex-col items-center justify-between p-5 sm:p-6 text-center" data-page="3">
+        <div class="w-full flex items-center justify-between text-xs text-[#8c1d28]/70 font-medium">
+          <span class="font-script text-lg text-[#8c1d28]">Final Surprise</span>
+          <span>03 / 03</span>
+        </div>
+
+        <!-- Interactive Gift Box (Before Open) -->
+        <div id="gift-stage" class="my-auto flex flex-col items-center">
+          <p class="text-sm text-[#8c1d28] font-medium mb-4">มีของขวัญซ่อนอยู่ข้างในนะ...</p>
+
+          <button onclick="openFinalGift()" id="gift-box-btn" class="gift-shake cursor-pointer focus:outline-none p-2">
+            <svg width="150" height="150" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Box Base -->
+              <rect x="28" y="68" width="104" height="72" rx="10" fill="#a8202c"/>
+              <rect x="70" y="68" width="20" height="72" fill="#e8c35d"/>
+              <rect x="28" y="96" width="104" height="14" fill="#e8c35d"/>
+              <!-- Box Lid -->
+              <g class="gift-lid">
+                <rect x="20" y="46" width="120" height="26" rx="6" fill="#c92c3a"/>
+                <rect x="70" y="46" width="20" height="26" fill="#f3d982"/>
+                <!-- Bow -->
+                <path d="M80 46C65 24 42 28 48 46H80Z" fill="#f3d982"/>
+                <path d="M80 46C95 24 118 28 112 46H80Z" fill="#e8c35d"/>
+                <circle cx="80" cy="45" r="7" fill="#fff2bd"/>
+              </g>
+            </svg>
+          </button>
+
+          <p class="text-xs text-[#6e5254] mt-3 animate-pulse">แตะที่กล่องของขวัญเพื่อเปิด 🎁</p>
+        </div>
+
+        <!-- Revealed Surprise (Animated Christmas Tree + Love Note) -->
+        <div id="gift-revealed" class="hidden my-auto flex flex-col items-center w-full pop-reveal">
+          <!-- Photo Grid: 6 frames, 3 per row -->
+          <div class="grid grid-cols-3 gap-2 w-full mt-2 mb-2">
+  <div class="bg-white p-1 pb-2.5 rounded-md shadow-md -rotate-2">
+    <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#f4e8d8]">
+      <img id="preview-3" src="DSCN2381.JPG" class="w-full h-full object-cover" alt="ความทรงจำที่ 3">
+    </div>
+  </div>
+  
+  <div class="bg-white p-1 pb-2.5 rounded-md shadow-md rotate-2">
+    <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#f4e8d8]">
+      <img id="preview-4" src="IMG_5307 (1).JPG" class="w-full h-full object-cover" alt="ความทรงจำที่ 4">
+    </div>
+  </div>
+
+  <div class="bg-white p-1 pb-2.5 rounded-md shadow-md -rotate-2">
+    <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#f4e8d8]">
+      <img id="preview-5" src="DSCN2452.JPG" class="w-full h-full object-cover" alt="ความทรงจำที่ 5">
+    </div>
+  </div>
+
+  <div class="bg-white p-1 pb-2.5 rounded-md shadow-md rotate-2">
+    <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#f4e8d8]">
+      <img id="preview-6" src="pic6.jpg" class="w-full h-full object-cover" alt="ความทรงจำที่ 6">
+
+    </div>
+  </div>
+  
+  <div class="bg-white p-1 pb-2.5 rounded-md shadow-md -rotate-2">
+    <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#f4e8d8]">
+      <img id="preview-7" src="pic7.jpg" class="w-full h-full object-cover" alt="ความทรงจำที่ 7">
+    </div>
+  </div>
+
+  <div class="bg-white p-1 pb-2.5 rounded-md shadow-md rotate-2">
+    <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#f4e8d8]">
+      <img id="preview-8" src="pic8.jpg" class="w-full h-full object-cover" alt="ความทรงจำที่ 8">
+    </div>
+  </div>
+</div>
+
+          <!-- Closing Message (Postage Stamp Frame) -->
+          <div class="stamp-frame w-full">
+            <div class="stamp-inner text-center">
+              <div class="postmark" style="transform: rotate(8deg);">
+                <span>LOVE</span>
+                <span>MAIL</span>
+                <span class="border-t border-[#8c1d28]/30 mt-0.5 pt-0.5">DEC 26</span>
+              </div>
+              <p class="font-script text-xl text-[#8c1d28] mt-4 mb-1">Merry Christmas, My Love</p>
+              <p class="text-xs sm:text-sm text-[#4e3335] leading-relaxed font-light">
+                ขอให้คริสต์มาสนี้และปีหน้าใจดีกับเธอมากๆ<br>
+                ไม่ว่าบี๋เจอเรื่องอะไรเค้าจะอยู่ข้างๆบี๋ตลอด<br>
+                และอยู่ด้วยกันแบบนี้ไปนานๆ เค้ารักบี๋นะ<br>
+                <span class="font-medium text-[#8c1d28]">รักบี๋และหมีเทาที่สุดเลย ❤️</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Replay Button -->
+        <div class="w-full pt-2">
+          <button onclick="resetCard()" class="px-6 py-2.5 rounded-full text-sm font-medium text-[#8c1d28] bg-[#f4e4cb] hover:bg-[#ecd4b0] transition cursor-pointer inline-flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            เริ่มดูใหม่
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Navigation Bar (Prev / Dots / Next) -->
+    <nav class="mt-6 flex items-center justify-center gap-5 z-20" aria-label="การเปลี่ยนหน้าการ์ด">
+      <button id="prev-btn" onclick="prevPage()" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-[#fff6d6] border border-[#f3e0a3]/30 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer" aria-label="หน้าก่อนหน้า">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <!-- Indicator Dots -->
+      <div class="flex items-center gap-2" id="dots-container">
+        <button onclick="goToPage(0)" class="dot active w-2.5 h-2.5 rounded-full bg-[#f3e0a3]/40 cursor-pointer" aria-label="หน้าปก"></button>
+        <button onclick="goToPage(1)" class="dot w-2.5 h-2.5 rounded-full bg-[#f3e0a3]/40 cursor-pointer" aria-label="หน้าที่ 1"></button>
+        <button onclick="goToPage(2)" class="dot w-2.5 h-2.5 rounded-full bg-[#f3e0a3]/40 cursor-pointer" aria-label="หน้าที่ 2"></button>
+        <button onclick="goToPage(3)" class="dot w-2.5 h-2.5 rounded-full bg-[#f3e0a3]/40 cursor-pointer" aria-label="หน้าที่ 3"></button>
+      </div>
+
+      <button id="next-btn" onclick="nextPage()" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-[#fff6d6] border border-[#f3e0a3]/30 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer" aria-label="หน้าถัดไป">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </nav>
+
+  </main>
+
+    <script src="Sciptcard.js"></script>
+
+</body>
+</html>
